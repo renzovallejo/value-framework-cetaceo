@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Value Framework — Ecosistema Financiero Cetáceo</title>
+<style>
+  :root{
+    --bg:#06141f; --ink:#eaf3f7; --muted:#9fbecb;
+    --eco:#e0a93b; --psy:#3bb6a6; --soc:#e8714e; --ecol:#6fae54;
+    --line:#1d3a4d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 800px at 50% -10%,#11364d 0%,var(--bg) 60%);
+    color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+  }
+  header.top{text-align:center;padding:26px 18px 6px}
+  header.top h1{margin:0 0 4px;font-size:22px;letter-spacing:.2px}
+  header.top p{margin:0;color:var(--muted);font-size:13px}
+  .wrap{display:flex;gap:26px;align-items:flex-start;justify-content:center;flex-wrap:wrap;max-width:1280px;margin:10px auto 40px;padding:0 18px}
+  .stage{flex:1 1 560px;min-width:340px;max-width:760px}
+  svg{width:100%;height:auto;display:block;user-select:none;touch-action:manipulation}
+  .seg{cursor:pointer;transition:opacity .18s ease,filter .18s ease;stroke:#06141f;stroke-width:2}
+  .seg:hover{filter:brightness(1.18)}
+  .seg.dim{opacity:.16}
+  .seg.sel{stroke:#fff;stroke-width:2.5;filter:brightness(1.22) drop-shadow(0 0 6px rgba(255,255,255,.35))}
+  .seglabel{fill:#06141f;font-size:11.5px;font-weight:600;pointer-events:none;text-anchor:middle}
+  .ringlbl{fill:var(--muted);font-size:11px;font-weight:700;letter-spacing:.14em;text-anchor:middle;text-transform:uppercase}
+  .quadlbl{font-size:14px;font-weight:800;letter-spacing:.08em;text-anchor:middle}
+  .arc-cap{fill:var(--muted);font-size:11px;letter-spacing:.18em;text-anchor:middle;font-weight:700}
+  .center{cursor:pointer}
+  .center circle{fill:#0b2233;stroke:#2b4f63;stroke-width:1.5;transition:fill .2s}
+  .center:hover circle{fill:#103247}
+  .center text{text-anchor:middle;pointer-events:none}
+
+  aside.panel{
+    flex:1 1 360px;min-width:300px;max-width:460px;position:sticky;top:18px;
+    background:linear-gradient(180deg,#0e2638,#0a1c2a);
+    border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  .crumb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:8px;color:var(--muted)}
+  .panel h2{margin:0 0 10px;font-size:20px;line-height:1.25}
+  .panel .body{color:#d7e7ee;font-size:14.5px}
+  .panel .body p{margin:0 0 10px}
+  .panel .body p:last-child{margin-bottom:0}
+  .panel .hint{color:var(--muted);font-size:13px;border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
+  .chip{border:1px solid var(--line);background:#0c2030;color:var(--muted);font-size:11px;padding:5px 10px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .chip:hover{color:var(--ink);border-color:#2f586d}
+  .chip.active{color:#06141f;font-weight:700}
+  .chip[data-k="eco"].active{background:var(--eco);border-color:var(--eco)}
+  .chip[data-k="psy"].active{background:var(--psy);border-color:var(--psy)}
+  .chip[data-k="soc"].active{background:var(--soc);border-color:var(--soc)}
+  .chip[data-k="ecol"].active{background:var(--ecol);border-color:var(--ecol)}
+  .chip[data-lvl].active{background:#cfe3ec;border-color:#cfe3ec;color:#06141f;font-weight:700}
+  .legend-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px;font-weight:700}
+
+  .extras{max-width:1280px;margin:0 auto 60px;padding:0 18px;display:grid;gap:14px}
+  details{background:#0b1f2e;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  details summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--psy)}
+  details[open] summary::before{content:"▾ "}
+  details .inner{margin-top:12px;color:#cfe1e9;font-size:14px}
+  details ol,details ul{margin:8px 0 0;padding-left:20px}
+  details li{margin:6px 0}
+  .tension{border-color:#5a3320;background:linear-gradient(180deg,#241408,#1a0f06)}
+  .tension summary::before{content:"⚠ ";color:var(--soc)}
+  mark{background:rgba(232,113,78,.28);color:#ffd9cb;padding:0 3px;border-radius:3px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 40px}
+  @media (max-width:760px){aside.panel{position:static}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Value Framework — Ecosistema Financiero Cetáceo</h1>
+  <p>Método <em>The Value Framework</em> (Den Ouden, 2012) · Escenario: ballenas con personalidad jurídica que generan sus propios activos</p>
+</header>
+
+<div class="wrap">
+  <div class="stage">
+    <svg id="wheel" viewBox="0 0 760 760" aria-label="Diagrama radial del Value Framework">
+      <text class="arc-cap" x="380" y="24">TRANSFORMACIÓN · OCÉANO-RECURSO → OCÉANO-COMUNIDAD DE SUJETOS</text>
+      <text class="quadlbl" x="120" y="730" fill="#9fbecb">DOING WELL</text>
+      <text class="quadlbl" x="640" y="730" fill="#9fbecb">DOING GOOD</text>
+      <g id="segments"></g>
+      <g id="labels"></g>
+      <g id="quadlabels"></g>
+      <g class="center" id="center">
+        <circle cx="380" cy="380" r="58"></circle>
+        <text x="380" y="368" fill="#eaf3f7" font-size="12" font-weight="700">PROPUESTA</text>
+        <text x="380" y="384" fill="#eaf3f7" font-size="12" font-weight="700">DE VALOR</text>
+        <text x="380" y="402" fill="#9fbecb" font-size="10">(clic para volver)</text>
+      </g>
+    </svg>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="crumb" id="crumb">EMPIEZA AQUÍ</div>
+    <h2 id="ptitle">Una innovación significativa cubre las 16 celdas</h2>
+    <div class="body" id="pbody"></div>
+    <div class="legend-title">Resaltar perspectiva</div>
+    <div class="chips" id="persChips">
+      <span class="chip" data-k="eco">Economía</span>
+      <span class="chip" data-k="psy">Psicología</span>
+      <span class="chip" data-k="soc">Sociología</span>
+      <span class="chip" data-k="ecol">Ecología</span>
+    </div>
+    <div class="legend-title">Resaltar nivel</div>
+    <div class="chips" id="lvlChips">
+      <span class="chip" data-lvl="0">Usuario</span>
+      <span class="chip" data-lvl="1">Organización</span>
+      <span class="chip" data-lvl="2">Ecosistema</span>
+      <span class="chip" data-lvl="3">Sociedad</span>
+    </div>
+    <div class="hint" id="hint">Doing well = Economía + Psicología · Doing good = Sociología + Ecología. El valor financiero debe ser consecuencia del florecimiento cetáceo, no su costo.</div>
+  </aside>
+</div>
+
+<div class="extras">
+  <details>
+    <summary>Proceso de aplicación — 4 pasos del método</summary>
+    <div class="inner">
+      <ol>
+        <li><strong>Diagnosticar brechas de valor:</strong> hoy la conservación marina solo cubre Ecología-Sociedad y Economía-Organización. Sin comunicación interespecie nadie atendía <em>Pertenencia-Usuario</em> ni <em>Drivers compartidos-Ecosistema</em>.</li>
+        <li><strong>Identificar stakeholders</strong> en los 4 niveles (ver mapa abajo).</li>
+        <li><strong>Enriquecer la propuesta:</strong> taller con representantes de cada grupo usando el framework como lenguaje común humano-cetáceo.</li>
+        <li><strong>Demostrador + sesiones reflexivas:</strong> piloto con un solo clan (p. ej. una matrilínea de cachalotes monitoreada) como mejor aproximación viable antes de escalar.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>Mapa de stakeholders (4 niveles)</summary>
+    <div class="inner">
+      <ul>
+        <li><strong>Usuario:</strong> ballenas individuales · pods/matrilíneas · naciones-ballena por especie.</li>
+        <li><strong>Organización:</strong> banca fiduciaria interespecie · gestoras de bio-activos · guardianes/fideicomisarios legales · cooperativas de datos bioacústicos.</li>
+        <li><strong>Ecosistema:</strong> tribunales interespecie · reguladores oceánicos · DAOs de carbono azul · ciencia bioacústica · naciones indígenas y costeras · aseguradoras de riesgo oceánico · pesquerías.</li>
+        <li><strong>Sociedad:</strong> comunidad multiespecie y biosfera oceánica (humanidad + cetáceos + océano como bien común).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="tension">
+    <summary>Tensión clave a vigilar</summary>
+    <div class="inner">
+      Como en el caso Veldhoven del propio libro, el riesgo no es el rechazo sino que <strong>el ranking de prioridades difiera</strong>:
+      las <mark>ballenas</mark> priorizan paz acústica y libertad de movimiento (Psicología/Sociología-Usuario);
+      las <mark>instituciones humanas</mark> priorizan rendimiento de carbono y margen (Economía-Organización).
+      Si el sistema optimiza la columna económica y descuida las celdas Psicología/Sociología del Usuario,
+      reproduce la extracción bajo nuevo nombre y <strong>falla el test de las 16 celdas</strong>.
+    </div>
+  </details>
+</div>
+
+<footer>
+  Fuente: Den Ouden, E. (2012). <em>Innovation Design — Creating Value for People, Organizations and Society</em>. Springer ·
+  Cap. 08 de <em>Advanced Design Methods for Successful Innovation</em>.
+</footer>
+
+<!-- Contenido enriquecido pre-renderizado (estático, se clona al panel; sin innerHTML) -->
+<div id="store" hidden>
+  <div class="cell" data-k="eco" data-lvl="0" data-title="Valor por activo">
+    <p>El sujeto cetáceo no busca dinero: cambia los activos que genera (carbono, datos, cantos) por <strong>condiciones oceánicas</strong>. Individuo → alimento y océano silencioso; pod → corredores migratorios y cultura intacta; nación → soberanía marina garantizada.</p>
+  </div>
+  <div class="cell" data-k="eco" data-lvl="1" data-title="Beneficio">
+    <p>Bancos fiduciarios y gestoras de bio-activos requieren margen positivo (custodia, comisiones sobre whale-carbon, gestión del fondo soberano cetáceo) <strong>sin</strong> que el lucro choque con el deber fiduciario hacia un principal que no puede demandar por sí mismo.</p>
+  </div>
+  <div class="cell" data-k="eco" data-lvl="2" data-title="Estabilidad">
+    <p>Estabilidad frente a shocks oceánicos y volatilidad del carbono azul. Reto único: <strong>horizonte ultralargo</strong> — cachalote ~70 años, ballena boreal ~200; los fideicomisos pagan a lo largo de siglos y generaciones de pods.</p>
+  </div>
+  <div class="cell" data-k="eco" data-lvl="3" data-title="Riqueza">
+    <p>Un “PIB” de la biosfera: productividad oceánica, pesquerías y estabilidad climática financiadas en parte por activos generados por ballenas. La riqueza económica habilita el valor psicológico, social y ecológico.</p>
+  </div>
+
+  <div class="cell" data-k="psy" data-lvl="0" data-title="Felicidad / bienestar cetáceo">
+    <p>El fin último: mejorar la <strong>satisfacción vital de un ser sintiente</strong> — bajo estrés acústico, vínculos sociales preservados, libertad de movimiento, continuidad del canto. La participación cetácea ocurre porque resuelve valores latentes priorizados.</p>
+  </div>
+  <div class="cell" data-k="psy" data-lvl="1" data-title="Valores nucleares">
+    <p>La razón de ser de las instituciones: <strong>administración interespecie genuina</strong>, no greenwashing. “Servimos a un principal no humano” debe ser estructural, no relaciones públicas.</p>
+  </div>
+  <div class="cell" data-k="psy" data-lvl="2" data-title="Drivers compartidos">
+    <p>Todos los miembros comparten la misión de florecimiento oceánico. El conjunto de drivers <strong>no es fijo</strong>: al profundizar la comunicación, las ballenas revelan prioridades no anticipadas y la misión evoluciona.</p>
+  </div>
+  <div class="cell" data-k="psy" data-lvl="3" data-title="Bienestar">
+    <p>Más allá del bienestar económico: una sociedad que se mide por <em>si vive bien junto a otras mentes</em>. La reparación moral (dejar de ser la especie que cazó ballenas) integra el bienestar humano.</p>
+  </div>
+
+  <div class="cell" data-k="soc" data-lvl="0" data-title="Pertenencia">
+    <p>Las ballenas se identifican con matrilíneas, clanes y culturas de canto. La identidad financiera debe <strong>calcar las estructuras sociales cetáceas reales</strong>: cuentas que pertenecen a clanes/matrilíneas, no a unidades arbitrarias humanas.</p>
+  </div>
+  <div class="cell" data-k="soc" data-lvl="1" data-title="Responsabilidad social">
+    <p>La preocupación por los resultados de la conducta institucional es <strong>dependiente de la cultura</strong> — y aquí abarca dos culturas (humana y cetácea). Debe <strong>negociarse interespecie</strong>, no presuponerse.</p>
+  </div>
+  <div class="cell" data-k="soc" data-lvl="2" data-title="Reciprocidad">
+    <p>Interdependencia mutua real: ballenas aportan carbono, nutrientes, datos y valor cultural; humanos aportan protección legal, océanos silenciosos, fiscalización y restauración. Cada parte recibe un valor que le es propio — no extracción disfrazada de alianza.</p>
+  </div>
+  <div class="cell" data-k="soc" data-lvl="3" data-title="Vida con sentido">
+    <p>El bienestar social crece cuando el mayor número de seres contribuye a una causa mayor desde sus fortalezas. Se extiende a una <strong>coexistencia multiespecie con sentido</strong>: el relato compartido que humanos y ballenas construyen.</p>
+  </div>
+
+  <div class="cell" data-k="ecol" data-lvl="0" data-title="Eco-huella → “eco-mano”">
+    <p>Inversión radical del concepto original: la ballena es un <strong>sumidero neto</strong> de carbono (whale pump, whale fall). Su “huella” no es un costo a reducir sino la contribución ecológica positiva que <em>es la base misma del activo</em>.</p>
+  </div>
+  <div class="cell" data-k="ecol" data-lvl="1" data-title="Eco-efectividad">
+    <p>La infraestructura financiera (data centers, satélites, flotas de monitoreo, hidrófonos) debe ser <em>cradle-to-cradle</em>: no puede degradar el océano que monetiza. Agenda positiva, no solo evitar la etiqueta de contaminador.</p>
+  </div>
+  <div class="cell" data-k="ecol" data-lvl="2" data-title="Sostenibilidad">
+    <p>Pensar y actuar de modo que <em>literalmente sostenga</em> el océano entre generaciones: transparencia, integridad y responsabilidad compartida entre especies e instituciones, en horizonte intergeneracional de pods.</p>
+  </div>
+  <div class="cell" data-k="ecol" data-lvl="3" data-title="Habitabilidad del entorno">
+    <p>Un océano vivo, sano y bello: las ballenas como <strong>especie clave</strong> de una biosfera habitable. La preservación es a la vez restricción de diseño e inspiración de la innovación.</p>
+  </div>
+
+  <div class="cell" data-default data-title="Una innovación significativa cubre las 16 celdas">
+    <p>Diagrama radial de Den Ouden: <strong>4 anillos</strong> (Usuario · Organización · Ecosistema · Sociedad) cruzados por <strong>4 perspectivas</strong> (Economía · Psicología · Sociología · Ecología). Una innovación solo es <em>significativa</em> si genera valor en las 16 celdas a la vez.</p>
+    <p><strong>Haz clic en cualquier segmento</strong> para leer cómo se reencuadra ese valor cuando el sujeto es una persona cetácea (ballena individual ⊂ pod ⊂ nación-ballena).</p>
+  </div>
+</div>
+
+<script>
+const PERS=[
+  {k:"psy", name:"Psicología", color:"#3bb6a6", a0:180,a1:270},
+  {k:"soc", name:"Sociología", color:"#e8714e", a0:270,a1:360},
+  {k:"eco", name:"Economía",   color:"#e0a93b", a0:90, a1:180},
+  {k:"ecol",name:"Ecología",   color:"#6fae54", a0:0,  a1:90 },
+];
+const LEVELS=["Usuario","Organización","Ecosistema","Sociedad"];
+const CX=380,CY=380,R0=58,RMAX=320,RW=(RMAX-R0)/4,GAP=1.4,RGAP=2;
+const SVGNS="http://www.w3.org/2000/svg";
+
+const segG=document.getElementById('segments');
+const lblG=document.getElementById('labels');
+const qG=document.getElementById('quadlabels');
+const crumb=document.getElementById('crumb');
+const ptitle=document.getElementById('ptitle');
+const pbody=document.getElementById('pbody');
+const hint=document.getElementById('hint');
+let selEl=null;
+
+function pol(r,deg){const a=deg*Math.PI/180;return [CX+r*Math.cos(a),CY+r*Math.sin(a)];}
+function sectorPath(rIn,rOut,a0,a1){
+  const [x0,y0]=pol(rOut,a0),[x1,y1]=pol(rOut,a1);
+  const [x2,y2]=pol(rIn,a1),[x3,y3]=pol(rIn,a0);
+  const large=(a1-a0)>180?1:0;
+  return `M${x0},${y0} A${rOut},${rOut} 0 ${large} 1 ${x1},${y1} L${x2},${y2} A${rIn},${rIn} 0 ${large} 0 ${x3},${y3} Z`;
+}
+function wrap(t,max){const w=t.split(' '),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>max){L.push(c.trim());c=x;}else c+=' '+x;}if(c.trim())L.push(c.trim());return L;}
+function cell(k,lvl){return document.querySelector(`#store .cell[data-k="${k}"][data-lvl="${lvl}"]`);}
+
+PERS.forEach(p=>{
+  const mid=(p.a0+p.a1)/2,[lx,ly]=pol(RMAX+30,mid);
+  const ql=document.createElementNS(SVGNS,'text');
+  ql.setAttribute('class','quadlbl');ql.setAttribute('x',lx);ql.setAttribute('y',ly);
+  ql.setAttribute('fill',p.color);ql.textContent=p.name;qG.appendChild(ql);
+
+  for(let lvl=0;lvl<4;lvl++){
+    const rIn=R0+lvl*RW+RGAP,rOut=R0+(lvl+1)*RW;
+    const path=document.createElementNS(SVGNS,'path');
+    path.setAttribute('d',sectorPath(rIn,rOut,p.a0+GAP,p.a1-GAP));
+    path.setAttribute('fill',p.color);
+    path.setAttribute('fill-opacity',[1,.86,.72,.58][lvl]);
+    path.setAttribute('class','seg');
+    path.dataset.k=p.k;path.dataset.lvl=lvl;
+    path.addEventListener('click',()=>select(p,lvl,path));
+    segG.appendChild(path);
+
+    const rMid=(rIn+rOut)/2,[tx,ty]=pol(rMid,mid);
+    const title=cell(p.k,lvl).getAttribute('data-title');
+    const lines=wrap(title,14);
+    const t=document.createElementNS(SVGNS,'text');
+    t.setAttribute('class','seglabel');t.setAttribute('x',tx);
+    t.setAttribute('y',ty-(lines.length-1)*7);
+    lines.forEach((ln,i)=>{const ts=document.createElementNS(SVGNS,'tspan');ts.setAttribute('x',tx);ts.setAttribute('dy',i?14:0);ts.textContent=ln;t.appendChild(ts);});
+    lblG.appendChild(t);
+  }
+});
+
+LEVELS.forEach((nm,lvl)=>{
+  const r=R0+lvl*RW+RW/2,[x,y]=pol(r,270);
+  const rl=document.createElementNS(SVGNS,'text');
+  rl.setAttribute('class','ringlbl');rl.setAttribute('x',x);rl.setAttribute('y',y-RW/2+3);
+  rl.textContent=nm;qG.appendChild(rl);
+});
+
+function clearChips(){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));}
+function clearDim(){document.querySelectorAll('.seg').forEach(s=>s.classList.remove('dim'));}
+function setBodyNodes(items){
+  // items: [{heading?:string, node:Element}]
+  while(pbody.firstChild) pbody.removeChild(pbody.firstChild);
+  items.forEach(it=>{
+    if(it.heading){
+      const h=document.createElement('p');
+      const s=document.createElement('strong');
+      s.textContent=it.heading;
+      h.appendChild(s);
+      pbody.appendChild(h);
+    }
+    if(it.text){
+      const p=document.createElement('p');
+      p.textContent=it.text;
+      pbody.appendChild(p);
+    }
+    if(it.node){
+      const clone=it.node.cloneNode(true);
+      clone.removeAttribute('class');
+      clone.removeAttribute('hidden');
+      while(clone.firstChild) pbody.appendChild(clone.firstChild);
+    }
+  });
+}
+
+function select(p,lvl,el){
+  clearChips();clearDim();
+  if(selEl)selEl.classList.remove('sel');
+  selEl=el;el.classList.add('sel');
+  const node=cell(p.k,lvl);
+  crumb.style.color=p.color;
+  crumb.textContent=`${p.name}  ·  ${LEVELS[lvl]}`;
+  ptitle.textContent=node.getAttribute('data-title');
+  setBodyNodes([{node}]);
+  const side=(p.k==='eco'||p.k==='psy')?'DOING WELL':'DOING GOOD';
+  hint.textContent=`Esta celda pertenece al lado ${side}. Una innovación significativa exige check positivo en las 16 celdas a la vez.`;
+}
+
+function resetPanel(){
+  clearChips();clearDim();
+  if(selEl){selEl.classList.remove('sel');selEl=null;}
+  const def=document.querySelector('#store .cell[data-default]');
+  crumb.style.color='';crumb.textContent='EMPIEZA AQUÍ';
+  ptitle.textContent=def.getAttribute('data-title');
+  setBodyNodes([{node:def}]);
+  hint.textContent='Doing well = Economía + Psicología · Doing good = Sociología + Ecología. El valor financiero debe ser consecuencia del florecimiento cetáceo, no su costo.';
+}
+document.getElementById('center').addEventListener('click',resetPanel);
+
+document.querySelectorAll('#persChips .chip').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const on=ch.classList.contains('active');
+    clearChips();
+    if(on){resetPanel();return;}
+    ch.classList.add('active');
+    if(selEl){selEl.classList.remove('sel');selEl=null;}
+    clearDim();
+    document.querySelectorAll('.seg').forEach(s=>{if(s.dataset.k!==ch.dataset.k)s.classList.add('dim');});
+    const p=PERS.find(x=>x.k===ch.dataset.k);
+    crumb.style.color=p.color;crumb.textContent=`PERSPECTIVA · ${p.name}`;
+    ptitle.textContent=`Perspectiva: ${p.name}`;
+    const items=[{text:`Los 4 niveles vistos desde ${p.name}, de adentro (Usuario) hacia afuera (Sociedad):`}];
+    for(let l=0;l<4;l++) items.push({heading:`${LEVELS[l]} — ${cell(p.k,l).getAttribute('data-title')}`,node:cell(p.k,l)});
+    setBodyNodes(items);
+    hint.textContent='Una columna no basta: el método exige las 16 celdas. Cruza con los chips de nivel.';
+  });
+});
+
+document.querySelectorAll('#lvlChips .chip').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const on=ch.classList.contains('active');
+    clearChips();
+    if(on){resetPanel();return;}
+    ch.classList.add('active');
+    if(selEl){selEl.classList.remove('sel');selEl=null;}
+    clearDim();
+    const lvl=+ch.dataset.lvl;
+    document.querySelectorAll('.seg').forEach(s=>{if(+s.dataset.lvl!==lvl)s.classList.add('dim');});
+    crumb.style.color='';crumb.textContent=`NIVEL · ${LEVELS[lvl]}`;
+    ptitle.textContent=`Nivel: ${LEVELS[lvl]}`;
+    const items=[{text:`El nivel ${LEVELS[lvl]} visto desde las 4 perspectivas:`}];
+    PERS.forEach(p=>items.push({heading:`${p.name} — ${cell(p.k,lvl).getAttribute('data-title')}`,node:cell(p.k,lvl)}));
+    setBodyNodes(items);
+    hint.textContent='Un nivel atendido en una sola perspectiva no genera valor compartido. El anillo Usuario anida: ballena individual ⊂ pod ⊂ nación-ballena.';
+  });
+});
+
+resetPanel();
+</script>
+</body>
+</html>
